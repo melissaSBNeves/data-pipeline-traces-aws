@@ -97,3 +97,29 @@ variable "quarantine_expiration_days" {
   type        = number
   default     = 30
 }
+
+# ------------------------------------------------------------------------------
+# LAMBDA
+# ------------------------------------------------------------------------------
+
+# Memória da função. Na Lambda, mais memória também significa mais CPU.
+variable "lambda_memory_mb" {
+  description = "Memória da Lambda, em MB"
+  type        = number
+  default     = 512
+}
+
+# Tempo máximo de execução. Depois de medir o tempo real, reduza este valor:
+# um limite alto demais encarece a execução quando algo trava.
+variable "lambda_timeout_seconds" {
+  description = "Tempo máximo de execução da Lambda, em segundos (limite da AWS: 900)"
+  type        = number
+  default     = 300
+}
+
+# Por quanto tempo guardar os logs. Sem isso, o CloudWatch guarda para sempre.
+variable "log_retention_days" {
+  description = "Dias de retenção dos logs"
+  type        = number
+  default     = 14
+}
